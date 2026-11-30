@@ -67,10 +67,13 @@ function token(entry) {
   return `<span class="t c-${name}${flags.map((f) => ` ${f}`).join('')}">${escape(text)}</span>`;
 }
 
+const hues = ['blue', 'rose', 'sky', 'purple', 'teal', 'green'];
+const ext = (file) => file.slice(file.lastIndexOf('.') + 1);
+
 const tabs = specimens
   .map(
     (s, i) =>
-      `<button type="button" role="tab" id="tab-${s.id}" aria-controls="code-${s.id}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''}>${s.name}</button>`,
+      `<button type="button" role="tab" id="tab-${s.id}" aria-controls="code-${s.id}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''} style="--hue:var(--${hues[i % hues.length]})"><span class="ext" aria-hidden="true">${ext(s.file)}</span>${s.file}<span class="lang">${s.name}</span></button>`,
   )
   .join('\n          ');
 
@@ -81,8 +84,9 @@ const panels = specimens
       .join('');
     const last = s.line + s.lines.length - 1;
     return `<figure class="panel" id="code-${s.id}" role="tabpanel" aria-labelledby="tab-${s.id}"${i ? ' hidden' : ''}>
+          <div class="filebar" aria-hidden="true"><span class="filetab" style="--hue:var(--${hues[i % hues.length]})">${s.file}</span><span class="crumbs">fixtures › ${s.file}</span></div>
           <pre class="code" tabindex="0"><code>${lines}</code></pre>
-          <figcaption><a href="https://github.com/viraj-s15/oxocarbon-grey/blob/main/fixtures/${s.file}#L${s.line}-L${last}">fixtures/${s.file}</a>, lines ${s.line} to ${last}</figcaption>
+          <figcaption class="status"><span class="mode">Normal</span><span>main</span><span>${s.name}</span><a href="https://github.com/viraj-s15/oxocarbon-grey/blob/main/fixtures/${s.file}#L${s.line}-L${last}">fixtures/${s.file}, lines ${s.line} to ${last}</a></figcaption>
         </figure>`;
   })
   .join('\n        ');
@@ -90,7 +94,7 @@ const panels = specimens
 const legendItems = [...legend]
   .map(
     ([name, list]) =>
-      `<li><button type="button" data-colour="${name}" aria-pressed="false" aria-describedby="legend-hint"><span class="role c-${name}">${list.join(', ')}</span><span class="hex">${colours[name]}</span></button></li>`,
+      `<li><button type="button" data-colour="${name}" style="--c:var(--${name})" aria-pressed="false" aria-describedby="legend-hint"><span class="role c-${name}">${list.join(', ')}</span><span class="hex">${colours[name]}</span></button></li>`,
   )
   .join('\n            ');
 
@@ -118,7 +122,7 @@ const page = readFileSync(join(site, 'index.html'), 'utf8')
   .replace('<!-- legend -->', legendItems)
   .replace('<!-- ansi -->', ansiItems)
   .replace('<!-- source -->', escape(source.replace(/ ([0-9a-f]{7})[0-9a-f]+$/, ' $1')))
-  .replace(/\{\{([\w-]+)\}\}/g, (match, name) => ({ ...grey, ...terminal })[name] ?? match);
+  .replace(/\{\{([\w-]+)\}\}/g, (match, name) => ({ ...grey, ...accent, ...terminal })[name] ?? match);
 const left = page.match(/<!-- \w+ -->|\/\* palette \*\/|\{\{[\w-]+\}\}/);
 if (left) throw new Error(`site/index.html still contains ${left[0]}`);
 

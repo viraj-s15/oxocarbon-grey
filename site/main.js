@@ -31,7 +31,7 @@ for (const list of document.querySelectorAll('[role="tablist"]')) {
     tab.addEventListener('click', () => select(tabs, tab, false));
     tab.addEventListener('keydown', (event) => {
       const i = tabs.indexOf(tab);
-      const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[event.key];
+      const next = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 }[event.key];
       if (next === undefined) return;
       event.preventDefault();
       select(tabs, tabs[(next + tabs.length) % tabs.length], true);
@@ -72,18 +72,38 @@ for (const button of swatches) {
   });
 }
 
+async function copy(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function flash(element, text, original) {
+  element.textContent = text;
+  clearTimeout(element.resetTimer);
+  element.resetTimer = setTimeout(() => (element.textContent = original), 1500);
+}
+
 for (const button of document.querySelectorAll('.copy')) {
   button.addEventListener('click', async () => {
     const code = button.parentElement.querySelector('code');
-    try {
-      await navigator.clipboard.writeText(code.textContent);
-      button.textContent = 'Copied';
-    } catch {
+    if (await copy(code.textContent)) flash(button, 'Copied', 'Copy');
+    else {
       getSelection().selectAllChildren(code);
-      button.textContent = 'Press Ctrl+C';
+      flash(button, 'Press Ctrl+C', 'Copy');
     }
-    clearTimeout(button.resetTimer);
-    button.resetTimer = setTimeout(() => (button.textContent = 'Copy'), 2000);
+  });
+}
+
+for (const swatch of document.querySelectorAll('.swatch')) {
+  const name = swatch.querySelector('span');
+  const label = name.textContent;
+  swatch.addEventListener('click', async () => {
+    const hex = swatch.querySelector('code').textContent;
+    flash(name, (await copy(hex)) ? 'Copied' : 'Copy failed', label);
   });
 }
 

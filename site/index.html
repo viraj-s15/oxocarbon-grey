@@ -4,13 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Oxocarbon Grey</title>
-    <meta name="description" content="A dark cool-grey theme for VS Code, Zed, Neovim, Ghostty and herdr, built on the Oxocarbon palette.">
+    <meta name="description" content="Oxocarbon on a flat, cool grey. For VS Code, Zed, Neovim, Ghostty and herdr.">
     <meta name="theme-color" content="{{bg}}">
     <link rel="icon" href="icon.png">
     <script>document.documentElement.classList.add('js')</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400;1,600&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400;1,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
     <link rel="stylesheet" href="style.css">
     <style>
 /* palette */
@@ -18,41 +18,72 @@
   </head>
   <body>
     <main>
-      <header class="intro">
+      <header class="intro" id="top">
         <h1>Oxocarbon Grey</h1>
-        <p class="lede">A dark theme for VS Code, Zed, Neovim, Ghostty and herdr. Oxocarbon’s colours on a flat, cool grey, tuned for Python, Rust, TypeScript and C++.</p>
-        <p class="links"><a href="#install">Install</a> <a href="#terminal">Terminal colours</a> <a href="https://github.com/viraj-s15/oxocarbon-grey">Source on GitHub</a></p>
-        <p class="downloads"><span><a href="https://open-vsx.org/extension/viraj-s15/oxocarbon-grey">Open VSX</a><span data-downloads="openvsx" hidden></span></span><span><a href="https://marketplace.visualstudio.com/items?itemName=viraj-s15.oxocarbon-grey">VS Code Marketplace</a><span data-downloads="marketplace" hidden></span></span></p>
+        <div class="pitch">
+          <div>
+            <p class="lede">Oxocarbon’s colours on a flat, cool grey.</p>
+            <p class="for">VS Code · Zed · Neovim · Ghostty · herdr</p>
+          </div>
+          <p class="actions"><a class="button" href="#install">Install</a> <a class="button ghost" href="https://github.com/viraj-s15/oxocarbon-grey">Source</a></p>
+          <p class="downloads"><span><a href="https://open-vsx.org/extension/viraj-s15/oxocarbon-grey">Open VSX</a><span data-downloads="openvsx" hidden></span></span><span><a href="https://marketplace.visualstudio.com/items?itemName=viraj-s15.oxocarbon-grey">VS Code Marketplace</a><span data-downloads="marketplace" hidden></span></span><span><a href="https://terminalthemes.com/themes/oxocarbon-grey">Terminal Themes</a></span></p>
+        </div>
+        <ol class="spectrum" aria-label="Accent colours">
+          <li style="--c:var(--cobalt)"><button type="button" class="swatch" aria-label="Copy Cobalt {{cobalt}}"><span>Cobalt</span><code>{{cobalt}}</code></button></li>
+          <li style="--c:var(--blue)"><button type="button" class="swatch" aria-label="Copy Blue {{blue}}"><span>Blue</span><code>{{blue}}</code></button></li>
+          <li style="--c:var(--sky)"><button type="button" class="swatch" aria-label="Copy Sky {{sky}}"><span>Sky</span><code>{{sky}}</code></button></li>
+          <li style="--c:var(--ice)"><button type="button" class="swatch" aria-label="Copy Ice {{ice}}"><span>Ice</span><code>{{ice}}</code></button></li>
+          <li style="--c:var(--blueLight)"><button type="button" class="swatch" aria-label="Copy Mist {{blueLight}}"><span>Mist</span><code>{{blueLight}}</code></button></li>
+          <li style="--c:var(--steel)"><button type="button" class="swatch" aria-label="Copy Steel {{steel}}"><span>Steel</span><code>{{steel}}</code></button></li>
+          <li style="--c:var(--teal)"><button type="button" class="swatch" aria-label="Copy Teal {{teal}}"><span>Teal</span><code>{{teal}}</code></button></li>
+          <li style="--c:var(--cyan)"><button type="button" class="swatch" aria-label="Copy Cyan {{cyan}}"><span>Cyan</span><code>{{cyan}}</code></button></li>
+          <li style="--c:var(--green)"><button type="button" class="swatch" aria-label="Copy Green {{green}}"><span>Green</span><code>{{green}}</code></button></li>
+          <li style="--c:var(--purple)"><button type="button" class="swatch" aria-label="Copy Purple {{purple}}"><span>Purple</span><code>{{purple}}</code></button></li>
+          <li style="--c:var(--rose)"><button type="button" class="swatch" aria-label="Copy Rose {{rose}}"><span>Rose</span><code>{{rose}}</code></button></li>
+          <li style="--c:var(--pink)"><button type="button" class="swatch" aria-label="Copy Pink {{pink}}"><span>Pink</span><code>{{pink}}</code></button></li>
+        </ol>
       </header>
 
-      <section class="specimen" aria-label="Code samples">
-        <div class="tabs" role="tablist" aria-label="Language">
+      <div class="head" id="code">
+        <p class="label"><span>01</span> Syntax</p>
+        <h2>Every token</h2>
+        <p>Pick a file. Point at a colour to see what it marks.</p>
+      </div>
+      <section class="editor" aria-label="Code samples">
+        <div class="titlebar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span>oxocarbon-grey</span><span></span></div>
+        <div class="explorer">
+          <p class="pane">Explorer</p>
+          <p class="folder">fixtures</p>
+          <div class="tabs" role="tablist" aria-label="Language" aria-orientation="vertical">
           <!-- tabs -->
+          </div>
         </div>
+        <div class="panels">
         <!-- panels -->
+        </div>
         <div class="legend">
-          <p id="legend-hint">Point at a colour to see what it marks. Select one to keep it.</p>
+          <p class="pane">Inspect</p>
+          <p id="legend-hint">Point to isolate. Tap or click to pin.</p>
           <ul>
             <!-- legend -->
           </ul>
         </div>
-        <p class="note">Colours as the Neovim port draws them with Tree-sitter (<!-- source -->). VS Code and Zed use the same palette, with small differences in how each editor reads the code.</p>
       </section>
+      <p class="note">Neovim with Tree-sitter (<!-- source -->). VS Code and Zed match closely.</p>
 
-      <section class="greys" aria-labelledby="greys-title">
-        <h2 id="greys-title">Five steps of grey</h2>
-        <p>Surfaces climb a few shades at a time, so the current line, menus and selections stand apart from the editor without heavy borders. Text uses four more greys, and only code gets colour.</p>
-        <div class="stack">
-          <div class="layer" style="--surface:var(--bg)"><span>Editor <code>{{bg}}</code></span>
-            <div class="layer" style="--surface:var(--bgLine)"><span>Current line <code>{{bgLine}}</code></span>
-              <div class="layer" style="--surface:var(--bgFloat)"><span>Menus and hovers <code>{{bgFloat}}</code></span>
-                <div class="layer" style="--surface:var(--guide)"><span>Indent guides <code>{{guide}}</code></span>
-                  <div class="layer" style="--surface:var(--bgSelection)"><span>Selection <code>{{bgSelection}}</code></span></div>
-                </div>
-              </div>
-            </div>
-          </div>
+      <section class="greys" id="greys" aria-labelledby="greys-title">
+        <div class="head">
+          <p class="label"><span>02</span> Surfaces</p>
+          <h2 id="greys-title">Five greys</h2>
+          <p>Each layer steps up a shade, so there are no heavy borders. Only code gets colour.</p>
         </div>
+        <ol class="surfaces">
+          <li style="--surface:var(--bg)"><span>Editor</span><code>{{bg}}</code></li>
+          <li style="--surface:var(--bgLine)"><span>Current line</span><code>{{bgLine}}</code></li>
+          <li style="--surface:var(--bgFloat)"><span>Menus</span><code>{{bgFloat}}</code></li>
+          <li style="--surface:var(--guide)"><span>Guides</span><code>{{guide}}</code></li>
+          <li style="--surface:var(--bgSelection)"><span>Selection</span><code>{{bgSelection}}</code></li>
+        </ol>
         <dl class="inks">
           <div><dt style="color:var(--lineNr)">128</dt><dd>Line numbers <code>{{lineNr}}</code></dd></div>
           <div><dt style="color:var(--fgSubtle)"><i># todo</i></dt><dd>Comments <code>{{fgSubtle}}</code></dd></div>
@@ -62,9 +93,13 @@
       </section>
 
       <section class="terminal" id="terminal" aria-labelledby="terminal-title">
-        <h2 id="terminal-title">Sixteen for the terminal</h2>
-        <p>VS Code, Zed, Neovim, Ghostty and the herdr desktop app share one set of terminal colours. Oxocarbon has no yellow, so yellow is purple. Red, green, yellow and magenta keep their colour when bright.</p>
+        <div class="head">
+          <p class="label"><span>03</span> Terminal</p>
+          <h2 id="terminal-title">Sixteen colours</h2>
+          <p>One palette for every app. Oxocarbon has no yellow, so yellow is purple. Other terminals are on <a href="https://terminalthemes.com/themes/oxocarbon-grey">Terminal Themes</a>.</p>
+        </div>
         <figure class="screen">
+          <div class="titlebar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span>zsh</span><span></span></div>
           <pre tabindex="0"><code><span class="a4">~/oxocarbon-grey</span> <span class="a5">main</span>
 <span class="a2">$</span> git status --short
  <span class="a1">M</span> ghostty/oxocarbon-grey
@@ -77,61 +112,66 @@
 <span class="a2">$</span> ls ghostty
 <span class="selected">oxocarbon-grey</span>  <span class="a2 b">preview.sh</span>
 <span class="a2">$</span> <span class="cursor"> </span></code></pre>
-          <figcaption>Drawn by this page with the Ghostty theme’s colours. It is not a screenshot of Ghostty.</figcaption>
+          <figcaption>Drawn in HTML with the Ghostty colours.</figcaption>
         </figure>
         <ol class="ansi" aria-label="ANSI colours 0 to 15">
             <!-- ansi -->
         </ol>
-        <p class="aside">The theme changes programs that print these sixteen colours. Programs that pick their own 24-bit colours, such as Neovim with this theme, draw those instead.</p>
+        <p class="aside">Apps that pick their own 24-bit colours, like Neovim, ignore these.</p>
       </section>
 
       <section class="install" id="install" aria-labelledby="install-title">
-        <h2 id="install-title">Install</h2>
+        <div class="head">
+          <p class="label"><span>04</span> Install</p>
+          <h2 id="install-title">Install</h2>
+          <p>One palette, every app.</p>
+        </div>
         <div class="apps" role="tablist" aria-label="App">
           <button type="button" role="tab" id="tab-vscode" aria-controls="vscode" aria-selected="true" style="--hue:var(--blue)">VS Code</button>
           <button type="button" role="tab" id="tab-zed" aria-controls="zed" aria-selected="false" tabindex="-1" style="--hue:var(--teal)">Zed</button>
           <button type="button" role="tab" id="tab-neovim" aria-controls="neovim" aria-selected="false" tabindex="-1" style="--hue:var(--green)">Neovim</button>
           <button type="button" role="tab" id="tab-ghostty" aria-controls="ghostty" aria-selected="false" tabindex="-1" style="--hue:var(--purple)">Ghostty</button>
           <button type="button" role="tab" id="tab-herdr" aria-controls="herdr" aria-selected="false" tabindex="-1" style="--hue:var(--rose)">herdr</button>
+          <button type="button" role="tab" id="tab-terminals" aria-controls="terminals" aria-selected="false" tabindex="-1" style="--hue:var(--sky)">Other terminals</button>
         </div>
 
         <article class="app" id="vscode" role="tabpanel" aria-labelledby="tab-vscode" style="--hue:var(--blue)">
           <div class="about">
             <h3>VS Code</h3>
-            <p>From the <a href="https://marketplace.visualstudio.com/items?itemName=viraj-s15.oxocarbon-grey">VS Code Marketplace</a> or <a href="https://open-vsx.org/extension/viraj-s15/oxocarbon-grey">Open VSX</a>. Keep semantic highlighting on for the full effect.</p>
+            <p>From the <a href="https://marketplace.visualstudio.com/items?itemName=viraj-s15.oxocarbon-grey">Marketplace</a> or <a href="https://open-vsx.org/extension/viraj-s15/oxocarbon-grey">Open VSX</a>. Keep semantic highlighting on.</p>
           </div>
           <ol class="steps">
             <li>
-              <p>Install the extension:</p>
+              <p>Install it:</p>
               <div class="snippet"><pre><code><span class="a4">code</span> <span class="a8">--install-extension</span> viraj-s15.oxocarbon-grey</code></pre><button type="button" class="copy">Copy</button></div>
             </li>
-            <li><p>Pick <b>Oxocarbon Grey</b> in the Color Theme picker.</p></li>
+            <li><p>Pick <b>Oxocarbon Grey</b> as the colour theme.</p></li>
           </ol>
         </article>
 
         <article class="app" id="zed" role="tabpanel" aria-labelledby="tab-zed" style="--hue:var(--teal)">
           <div class="about">
             <h3>Zed</h3>
-            <p>Not in Zed’s extension registry yet, so it installs as a dev extension. Keep the clone, because Zed loads the theme from it.</p>
+            <p>A dev extension for now. Keep the clone, Zed loads the theme from it.</p>
           </div>
           <ol class="steps">
             <li>
-              <p>Clone the repository:</p>
+              <p>Clone it:</p>
               <div class="snippet"><pre><code><span class="a4">git</span> clone <span class="a6">https://github.com/viraj-s15/oxocarbon-grey</span></code></pre><button type="button" class="copy">Copy</button></div>
             </li>
-            <li><p>Click <b>Install Dev Extension</b> on the Extensions page and choose the <code>zed</code> folder, not the repository root.</p></li>
-            <li><p>Pick <b>Oxocarbon Grey</b> in the theme selector.</p></li>
+            <li><p>Click <b>Install Dev Extension</b> and choose the <code>zed</code> folder.</p></li>
+            <li><p>Pick <b>Oxocarbon Grey</b>.</p></li>
           </ol>
         </article>
 
         <article class="app" id="neovim" role="tabpanel" aria-labelledby="tab-neovim" style="--hue:var(--green)">
           <div class="about">
             <h3>Neovim</h3>
-            <p>Neovim 0.10 or later with true colour. Styles Tree-sitter, LSP semantic tokens, Telescope, Gitsigns and blink.cmp.</p>
+            <p>Neovim 0.10+ with true colour.</p>
           </div>
           <ol class="steps">
             <li>
-              <p>Add the plugin with <a href="https://lazy.folke.io/spec">lazy.nvim</a>:</p>
+              <p>With <a href="https://lazy.folke.io/spec">lazy.nvim</a>:</p>
               <div class="snippet"><pre><code>{
   <span class="a3">"viraj-s15/oxocarbon-grey"</span>,
   lazy = <span class="a4">false</span>,
@@ -147,51 +187,51 @@
         <article class="app" id="ghostty" role="tabpanel" aria-labelledby="tab-ghostty" style="--hue:var(--purple)">
           <div class="about">
             <h3>Ghostty</h3>
-            <p>A custom theme, separate from Ghostty’s built-in Oxocarbon. Colours in your own config, like <code>background</code> or <code>palette</code>, override it.</p>
-            <p class="files"><a href="ghostty/oxocarbon-grey" download>Download the theme file</a> or <a href="https://github.com/viraj-s15/oxocarbon-grey/blob/main/ghostty/oxocarbon-grey">read its source</a>.</p>
+            <p>Your own colour settings override it.</p>
+            <p class="files"><a href="ghostty/oxocarbon-grey" download>Download</a> · <a href="https://github.com/viraj-s15/oxocarbon-grey/blob/main/ghostty/oxocarbon-grey">Source</a></p>
           </div>
           <ol class="steps">
             <li>
-              <p>Download the theme into Ghostty’s themes folder. The download is skipped if the file is already there:</p>
+              <p>Get the theme:</p>
               <div class="snippet"><pre><code><span class="a14">dir</span>=<span class="a3">"${XDG_CONFIG_HOME:-$HOME/.config}/ghostty/themes"</span>
 <span class="a4">mkdir</span> <span class="a8">-p</span> <span class="a3">"$dir"</span>
 [ <span class="a8">-e</span> <span class="a3">"$dir/oxocarbon-grey"</span> ] || <span class="a4">curl</span> <span class="a8">-fsSL -o</span> <span class="a3">"$dir/oxocarbon-grey"</span> \
   <span class="a6">https://viraj-s15.github.io/oxocarbon-grey/ghostty/oxocarbon-grey</span></code></pre><button type="button" class="copy">Copy</button></div>
             </li>
             <li>
-              <p>Add this line to your Ghostty config, or change your <code>theme</code> line to it. On macOS, <b>Settings…</b> in the Ghostty menu opens the config.</p>
+              <p>Set it in your config:</p>
               <div class="snippet"><pre><code><span class="a14">theme</span> = oxocarbon-grey</code></pre><button type="button" class="copy">Copy</button></div>
             </li>
-            <li><p>Reload with <kbd>Cmd+Shift+,</kbd> on macOS or <kbd>Ctrl+Shift+,</kbd> on Linux.</p></li>
+            <li><p>Reload with <kbd>Cmd+Shift+,</kbd> or <kbd>Ctrl+Shift+,</kbd>.</p></li>
           </ol>
         </article>
 
         <article class="app" id="herdr" role="tabpanel" aria-labelledby="tab-herdr" style="--hue:var(--rose)">
           <div class="about">
             <h3>herdr</h3>
-            <p>One theme for the desktop app, which colours the terminals and panels. A second one for the terminal app colours its sidebar, tabs and popups, and its panes keep your terminal’s colours.</p>
-            <p class="files">Download the <a href="herdr/oxocarbon-grey.json" download>desktop theme</a> or the <a href="herdr/oxocarbon-grey.toml" download>terminal theme</a>, or <a href="https://github.com/viraj-s15/oxocarbon-grey/tree/main/herdr">read their source</a>.</p>
+            <p>One theme for the desktop app, one for the terminal app.</p>
+            <p class="files"><a href="herdr/oxocarbon-grey.json" download>Desktop</a> · <a href="herdr/oxocarbon-grey.toml" download>Terminal</a> · <a href="https://github.com/viraj-s15/oxocarbon-grey/tree/main/herdr">Source</a></p>
           </div>
           <div class="variants">
             <h4>Desktop app</h4>
             <ol class="steps">
               <li>
-                <p>Download the theme into the themes folder. herdr-app finds it live, so no restart is needed:</p>
+                <p>Get the theme, no restart needed:</p>
                 <div class="snippet"><pre><code><span class="a14">dir</span>=<span class="a3">"${HERDR_APP_HOME:-$HOME/.config/herdr-app}/themes"</span>
 <span class="a4">mkdir</span> <span class="a8">-p</span> <span class="a3">"$dir"</span>
 <span class="a4">curl</span> <span class="a8">-fsSL -o</span> <span class="a3">"$dir/oxocarbon-grey.json"</span> \
   <span class="a6">https://viraj-s15.github.io/oxocarbon-grey/herdr/oxocarbon-grey.json</span></code></pre><button type="button" class="copy">Copy</button></div>
               </li>
               <li>
-                <p>Pick <b>oxocarbon-grey</b> in <b>Settings → Look</b>, or run this. Each layout keeps its own theme.</p>
+                <p>Pick it in <b>Settings → Look</b>, or:</p>
                 <div class="snippet"><pre><code><span class="a4">herdr-app</span> do app.theme <span class="a8">--name</span> oxocarbon-grey</code></pre><button type="button" class="copy">Copy</button></div>
               </li>
             </ol>
             <h4>Terminal app</h4>
             <ol class="steps">
-              <li><p>Remove any <code>[theme.custom]</code> table from your herdr config.</p></li>
+              <li><p>Remove any <code>[theme.custom]</code> table.</p></li>
               <li>
-                <p>Add the theme to the end of the config, then reload the server:</p>
+                <p>Append the theme and reload:</p>
                 <div class="snippet"><pre><code>{
   <span class="a4">printf</span> <span class="a3">'\n'</span>
   <span class="a4">curl</span> <span class="a8">-fsSL</span> <span class="a6">https://viraj-s15.github.io/oxocarbon-grey/herdr/oxocarbon-grey.toml</span>
@@ -202,12 +242,23 @@
           </div>
         </article>
 
-        <p class="more">Neovim options and build commands are in the <a href="https://github.com/viraj-s15/oxocarbon-grey#readme">README</a>.</p>
+        <article class="app" id="terminals" role="tabpanel" aria-labelledby="tab-terminals" style="--hue:var(--sky)">
+          <div class="about">
+            <h3>Other terminals</h3>
+            <p>iTerm2, Kitty, Alacritty, Windows Terminal, Warp and more.</p>
+          </div>
+          <ol class="steps">
+            <li><p>Pick your terminal on <a href="https://terminalthemes.com/themes/oxocarbon-grey">Terminal Themes</a> and follow its steps.</p></li>
+          </ol>
+        </article>
+
+        <p class="more">More options in the <a href="https://github.com/viraj-s15/oxocarbon-grey#readme">README</a>.</p>
       </section>
     </main>
 
     <footer>
-      <p>Built on <a href="https://github.com/nyoom-engineering/oxocarbon.nvim">oxocarbon.nvim</a> by Nyoom Engineering and IBM’s <a href="https://carbondesignsystem.com">Carbon</a> palette. <a href="https://github.com/viraj-s15/oxocarbon-grey/blob/main/LICENSE">MIT licence</a>.</p>
+      <p>Built on <a href="https://github.com/nyoom-engineering/oxocarbon.nvim">oxocarbon.nvim</a> and IBM <a href="https://carbondesignsystem.com">Carbon</a>. <a href="https://github.com/viraj-s15/oxocarbon-grey/blob/main/LICENSE">MIT</a>.</p>
+      <p><a href="#top">Back to top ↑</a></p>
     </footer>
     <script src="main.js" defer></script>
     <script type="module" src="downloads.js"></script>
